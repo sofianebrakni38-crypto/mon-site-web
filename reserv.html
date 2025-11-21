@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réservation - TravelNow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-form">
+  <div class="form-container">
+    <h1>Formulaire de réservation</h1>
+    <form action="conf.html" method="get">
+      <label>Nom complet :</label>
+      <input type="text" name="nom" required>
+
+      <label>Email :</label>
+      <input type="email" name="email" required>
+
+      <label>Destination :</label>
+      <input type="text" id="destination" name="destination" readonly>
+
+      <label>Prix :</label>
+      <input type="text" id="prix" name="prix" readonly>
+
+      <label>Date de départ :</label>
+      <input type="date" name="depart" required>
+
+      <label>Nombre de voyageurs :</label>
+      <input type="number" name="voyageurs" min="1" required>
+
+      <button type="submit" class="btn-primary">Confirmer la réservation</button>
+    </form>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('destination').value = params.get('destination');
+    document.getElementById('prix').value = params.get('prix') + " €";
+  </script>
+</body>
+</html>
